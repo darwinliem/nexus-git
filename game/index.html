@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Tetris Siege — PvP Prototype</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; background: #010409; overflow: hidden; }
+      body {
+        font-family: system-ui, sans-serif;
+        display: flex; flex-direction: column;
+        max-width: 560px; margin: 0 auto;
+        height: 100dvh; touch-action: none; user-select: none;
+      }
+      header {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 6px 12px; color: #e6edf3;
+      }
+      header h1 { font-size: 15px; margin: 0; letter-spacing: 0.5px; }
+      header span { font-size: 11px; color: #8b949e; }
+      #game { flex: 1; width: 100%; display: block; }
+      footer { display: flex; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); }
+      button {
+        flex: 1; padding: 14px; font-size: 15px; font-weight: 600;
+        border: none; border-radius: 10px; color: #fff; cursor: pointer;
+      }
+      #rotate { background: #1f6feb; }
+      #newgame { background: #30363d; }
+      button:active { filter: brightness(1.2); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>⚔️ Tetris Siege</h1>
+      <span>Clear rows &amp; columns → hatch an army → raze the enemy castle</span>
+    </header>
+    <canvas id="game"></canvas>
+    <footer>
+      <button id="rotate">⟳ Rotate</button>
+      <button id="newgame">New Game</button>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
