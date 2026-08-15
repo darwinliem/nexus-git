@@ -16,18 +16,23 @@
     "prebuild": "expo prebuild",
     "node-stub": "node tools/nexus-node-stub.mjs",
     "test": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "web": "expo start --web",
+    "export-web": "expo export --platform web"
   },
   "dependencies": {
+    "@expo/metro-runtime": "57.0.10",
     "@react-native-async-storage/async-storage": "3.1.1",
     "@react-navigation/native": "7.3.16",
     "@react-navigation/native-stack": "7.18.8",
     "expo": "57.0.13",
     "expo-status-bar": "3.0.9",
     "react": "19.2.8",
-    "react-native": "0.87.0",
+    "react-dom": "19.2.8",
+    "react-native": "0.86.2",
     "react-native-safe-area-context": "5.9.0",
     "react-native-screens": "4.27.0",
+    "react-native-web": "0.21.2",
     "zustand": "5.0.15"
   },
   "devDependencies": {

@@ -95,6 +95,16 @@ function authorize(request) {
 
 const server = createServer(async (request, response) => {
   const url = new URL(request.url ?? '/', `http://${request.headers.host}`);
+
+  // The web preview (`expo start --web`) calls this from another origin.
+  response.setHeader('access-control-allow-origin', '*');
+  response.setHeader('access-control-allow-headers', 'authorization, content-type, accept');
+  response.setHeader('access-control-allow-methods', 'GET, POST, OPTIONS');
+  if (request.method === 'OPTIONS') {
+    response.writeHead(204);
+    return response.end();
+  }
+
   const body = await readBody(request);
   log(`${request.method} ${url.pathname}`);
 

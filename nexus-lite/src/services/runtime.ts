@@ -6,7 +6,7 @@ import {SpeakerVerifier} from '../core/speaker/verifier.ts';
 import {discoverNode, type EndpointCandidate} from '../core/transport/discovery.ts';
 import {MeshClient} from '../core/transport/mesh-client.ts';
 import type {TurnContext} from '../core/transport/protocol.ts';
-import {createIdFactory} from '../core/utils/ids.ts';
+import {createSessionIdFactory} from '../core/utils/ids.ts';
 import {appLogger} from '../core/utils/logger.ts';
 import {getEngines} from '../native/index.ts';
 import {devicePlatform} from '../native/modules.ts';
@@ -20,7 +20,7 @@ import {readJson, storageKeys, writeJson} from './storage.ts';
 import {VoicePipeline} from './voice-pipeline.ts';
 
 const log = appLogger.scoped('runtime');
-const nextTurnId = createIdFactory('turn');
+const nextTurnId = createSessionIdFactory('turn', Date.now());
 
 const engines = getEngines();
 const verifier = new SpeakerVerifier(defaultTuning.speaker);

@@ -91,6 +91,15 @@ function invalid(host: string, reason: string): EndpointInfo {
   return {kind: 'invalid', isMesh: false, host, port: 0, secure: false, url: '', origin: '', reason};
 }
 
+/**
+ * Health-probe URL for an endpoint. Derived from the origin, never by trimming
+ * the socket path: `ws://host/nmp/v1` must probe `/healthz`, not `/nmp/healthz`.
+ */
+export function healthUrl(endpoint: string): string {
+  const info = inspectEndpoint(endpoint);
+  return info.kind === 'invalid' ? '' : `${info.origin}/healthz`;
+}
+
 /** Same host and port, ignoring scheme and path differences. */
 export function sameEndpoint(a: string, b: string): boolean {
   const left = inspectEndpoint(a);

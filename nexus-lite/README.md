@@ -73,6 +73,21 @@ pnpm exec expo prebuild         # generates android/ and ios/
 pnpm run android                # or: pnpm run ios
 ```
 
+### Browser preview
+
+The UI, onboarding, text chat and the intent gate also run under React Native Web, which is the
+quickest way to look at the app without a device:
+
+```sh
+pnpm run node-stub              # terminal 1
+pnpm run web                    # terminal 2 - or `pnpm run export-web` for a static bundle in dist/
+```
+
+What the browser cannot do is the part that needs native code: microphone capture, speech
+recognition, synthesis, speaker embedding and the hardware keystore all fall back to mocks, and
+Settings labels each one. Voice enrolment and the listening loop therefore need a real device
+build; everything else behaves exactly as it does on the phone.
+
 ## On-device engines
 
 Every engine has a native implementation and a mock fallback, chosen at runtime. Without the
@@ -127,7 +142,7 @@ tools/           Nexus Node reference stub
 ## Development
 
 ```sh
-pnpm test          # 119 unit tests over src/core and src/services
+pnpm test          # 123 unit tests over src/core and src/services
 pnpm run typecheck
 ```
 

@@ -64,7 +64,12 @@ export default function App() {
               options={({navigation}) => ({
                 title: 'Nexus Lite',
                 headerRight: () => (
-                  <Pressable accessibilityRole="button" onPress={() => navigation.navigate('Settings')}>
+                  <Pressable
+                    accessibilityRole="button"
+                    onPress={() => navigation.navigate('Settings')}
+                    // The stack header does not pad its right accessory on web.
+                    style={{paddingLeft: 12, paddingRight: 4}}
+                  >
                     <Text style={{color: colors.accent, fontSize: 15}}>Settings</Text>
                   </Pressable>
                 ),

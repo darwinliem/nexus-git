@@ -1,5 +1,5 @@
 import {describe, expect, test} from 'vitest';
-import {inspectEndpoint, sameEndpoint} from './endpoint.ts';
+import {healthUrl, inspectEndpoint, sameEndpoint} from './endpoint.ts';
 
 describe('inspectEndpoint', () => {
   test('recognises a Tailscale address', () => {
@@ -51,6 +51,12 @@ describe('inspectEndpoint', () => {
   test('rejects nonsense', () => {
     expect(inspectEndpoint('').kind).toBe('invalid');
     expect(inspectEndpoint('ftp://desk.ts.net').kind).toBe('invalid');
+  });
+
+  test('derives the health URL from the origin, not the socket path', () => {
+    expect(healthUrl('ws://100.64.0.1:8787/nmp/v1')).toBe('http://100.64.0.1:8787/healthz');
+    expect(healthUrl('desk.tail1234.ts.net')).toBe('https://desk.tail1234.ts.net:443/healthz');
+    expect(healthUrl('nonsense://x')).toBe('');
   });
 
   test('compares endpoints by host and port', () => {

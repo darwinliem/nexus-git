@@ -1,5 +1,6 @@
 import type {HttpFetch} from '../core/control/client.ts';
 import type {Prober} from '../core/transport/discovery.ts';
+import {healthUrl} from '../core/transport/endpoint.ts';
 import type {SocketFactory} from '../core/transport/mesh-client.ts';
 
 /** React Native's fetch, adapted to the shape `ControlClient` expects. */
@@ -39,12 +40,11 @@ export const rnSocketFactory: SocketFactory = (url, handlers) => {
  */
 export function createProber(): Prober {
   return async (url, timeoutMs) => {
-    const origin = url.replace(/^ws/u, 'http').replace(/\/[^/]*$/u, '');
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     const startedAt = Date.now();
     try {
-      const response = await fetch(`${origin}/healthz`, {signal: controller.signal});
+      const response = await fetch(healthUrl(url), {signal: controller.signal});
       return {ok: response.ok, latencyMs: Date.now() - startedAt};
     } catch (error) {
       return {

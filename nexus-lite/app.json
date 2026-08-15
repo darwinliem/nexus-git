@@ -14,7 +14,9 @@
         "NSMicrophoneUsageDescription": "Nexus Lite listens on-device so you can talk to your Nexus Node agent. Audio never leaves the device unless you send a turn.",
         "NSSpeechRecognitionUsageDescription": "Speech is transcribed by an on-device model; no audio is sent to Apple or any cloud service.",
         "NSLocalNetworkUsageDescription": "Nexus Lite reaches your Nexus Node over your private mesh network.",
-        "UIBackgroundModes": ["audio"]
+        "UIBackgroundModes": [
+          "audio"
+        ]
       }
     },
     "android": {
@@ -29,11 +31,14 @@
       ],
       "edgeToEdgeEnabled": true
     },
-    "plugins": ["expo-status-bar"],
     "extra": {
       "nexusLite": {
         "defaultWakeWord": "hey nexus"
       }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
     }
   }
 }

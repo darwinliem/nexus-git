@@ -138,6 +138,17 @@ describe('provisioning machine', () => {
     expect(signedOut.voiceEnrolled).toBe(true);
   });
 
+  test('clears the busy flag when a list finishes loading', () => {
+    const state = apply([
+      {type: 'busy', busy: true},
+      {type: 'nodes-loaded', nodes: [{id: 'node-1', name: 'Workstation', status: 'online', endpoints: []}]},
+    ]);
+
+    // A stuck `busy` would leave every node row disabled and unselectable.
+    expect(state.busy).toBe(false);
+    expect(state.nodes).toHaveLength(1);
+  });
+
   test('records a step failure without advancing', () => {
     const state = apply([{type: 'failed', step: 'sign-in', message: 'Wrong password.'}]);
 

@@ -100,7 +100,7 @@ function applyEvent(state: ProvisioningState, event: ProvisioningEvent): Provisi
         error: null,
       };
     case 'organizations-loaded':
-      return {...state, organizations: event.organizations, error: null};
+      return {...state, organizations: event.organizations, busy: false, error: null};
     case 'organization-selected':
       return {
         ...state,
@@ -115,7 +115,7 @@ function applyEvent(state: ProvisioningState, event: ProvisioningEvent): Provisi
     case 'device-ready':
       return {...state, device: event.device, busy: false, error: null};
     case 'nodes-loaded':
-      return {...state, nodes: event.nodes, error: null};
+      return {...state, nodes: event.nodes, busy: false, error: null};
     case 'node-bound':
       return {...state, binding: event.binding, busy: false, error: null};
     case 'voice-enrolled':

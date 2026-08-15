@@ -87,6 +87,10 @@ export const useSessionStore = create<SessionStore>((set, get) => {
       await persist(next);
     } catch (error) {
       dispatch({type: 'failed', step, message: messageFor(error)});
+    } finally {
+      // Belt and braces: a step that forgets to clear `busy` would leave the
+      // whole onboarding screen disabled with no way out.
+      dispatch({type: 'busy', busy: false});
     }
   };
 
